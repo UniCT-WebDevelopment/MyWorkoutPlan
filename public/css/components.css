@@ -1,0 +1,620 @@
+/* ==== REUSABLE COMPONENTS ==== */
+
+/* Navigation Bar */
+.navbar {
+    background: var(--dark);
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.navbar-brand {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.navbar-links {
+    display: flex;
+    gap: var(--spacing-md);
+    list-style: none;
+}
+
+.navbar-links a {
+    color: var(--white);
+    font-weight: 500;
+}
+
+.navbar-links a:hover {
+    color: var(--primary);
+}
+
+/* Cards */
+.card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+}
+
+.card-title {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+/* Avatar */
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary);
+    box-shadow: 0 2px 8px rgba(16, 160, 209, 0.2);
+}
+
+.avatar-lg {
+    width: 100px;
+    height: 100px;
+}
+
+.avatar-sm {
+    width: 30px;
+    height: 30px;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.form-label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 500;
+    color: var(--dark);
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--gray-light);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.form-input::placeholder {
+    color: var(--gray);
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.modal-close {
+    background: none;
+    font-size: 1.5rem;
+    color: var(--gray);
+}
+
+/* Badge */
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: var(--radius-xl);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.badge-primary {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.badge-success {
+    background: var(--secondary);
+    color: var(--white);
+}
+
+.badge-danger {
+    background: var(--accent);
+    color: var(--white);
+}
+
+/* Loading Spinner */
+.spinner {
+    border: 3px solid var(--gray-light);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Alert */
+.alert {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+/* Premium Profile Styles */
+.premium-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #000;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+}
+
+.premium-card {
+    position: relative;
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+        linear-gradient(135deg, #FFD700, #FFA500, #FFD700) border-box;
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.2);
+}
+
+.premium-card::before {
+    content: '👑';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 2rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.premium-banner {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    color: #000;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Notification Styles */
+.notification-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--danger, #FF4444);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-item {
+    padding: 1rem;
+    border-left: 3px solid var(--primary);
+    background: var(--light);
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.notification-item:hover {
+    background: #e9ecef;
+    transform: translateX(4px);
+}
+
+.notification-item.unread {
+    background: #e3f2fd;
+    border-left-color: var(--accent);
+}
+
+/* Dashboard Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInUp 1s ease-out forwards;
+    opacity: 0;
+}
+
+.animate-delay-1 {
+    animation-delay: 0.2s;
+}
+
+.animate-delay-2 {
+    animation-delay: 0.4s;
+}
+
+.animate-delay-3 {
+    animation-delay: 0.6s;
+}
+
+.animate-delay-4 {
+    animation-delay: 0.8s;
+}
+
+.animate-delay-5 {
+    animation-delay: 1s;
+}
+
+/* Custom JS Scrollbar */
+.custom-scrollbar {
+    /* Hide native scrollbar */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE/Edge */
+    position: relative;
+    /* For absolute positioning of scrollbar */
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    display: none;
+    /* Chrome/Safari */
+}
+
+.scrollbar-track {
+    position: absolute;
+    top: 0;
+    right: -12px;
+    /* Move further right into padding */
+    bottom: 0;
+    width: 6px;
+    background: transparent;
+    z-index: 10;
+    pointer-events: none;
+    /* Let clicks pass through track */
+}
+
+.scrollbar-thumb {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 6px;
+    background-color: #10A0D1;
+    /* New color */
+    border-radius: 20px;
+    opacity: 0;
+    /* Initially invisible */
+    transition: opacity 1.5s ease;
+    cursor: pointer;
+    pointer-events: auto;
+    /* Re-enable clicks on thumb */
+}
+
+/* Custom scrollbar track initial state */
+.custom-scrollbar-track {
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* Make scrollbar visible when class is added */
+.custom-scrollbar-track.scrollbar-visible {
+    opacity: 1 !important;
+}
+
+.scrollbar-visible .scrollbar-thumb {
+    opacity: 1;
+}
+
+/* Keyframes not needed for opacity transition on real element, but keeping if we switch back */
+@keyframes fadeInScrollbar {
+    from {
+        background-color: rgba(16, 160, 209, 0);
+    }
+
+    to {
+        background-color: rgba(16, 160, 209, 1);
+    }
+}
+
+/* Dashboard Grid Layout */
+.dashboard-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    grid-template-areas:
+        "map map"
+        "stats appointments"
+        "rating time";
+}
+
+.dashboard-map {
+    grid-area: map;
+}
+
+.dashboard-appointments {
+    grid-area: appointments;
+}
+
+.dashboard-stats {
+    grid-area: stats;
+}
+
+.dashboard-rating {
+    grid-area: rating;
+}
+
+.dashboard-time {
+    grid-area: time;
+}
+
+/* Ensure stats and appointments have same height by default */
+.dashboard-stats,
+.dashboard-appointments {
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-stats>div:last-child,
+.dashboard-appointments>div:last-child {
+    flex: 1;
+}
+
+/* Responsive Layout at 1660px */
+@media (min-width: 1660px) {
+    .dashboard-main-grid {
+        grid-template-columns: repeat(6, 1fr);
+        grid-template-areas:
+            "map map map map appointments appointments"
+            "rating rating time time stats stats";
+    }
+}
+
+/* Mobile Layout - Force single column */
+@media (max-width: 768px) {
+    .dashboard-main-grid {
+        grid-template-columns: 1fr !important;
+        grid-template-areas:
+            "map"
+            "appointments"
+            "stats"
+            "rating"
+            "time" !important;
+    }
+
+    /* Remove flexbox height matching on mobile */
+    .dashboard-stats,
+    .dashboard-appointments {
+        display: block;
+    }
+
+    /* Ensure cards don't overflow */
+    .card {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* Make map responsive */
+    #coach-map {
+        height: 300px !important;
+    }
+
+    /* Equal height for both charts on mobile */
+    #rating-chart,
+    #time-chart {
+        max-height: 200px !important;
+    }
+}
+
+/* Hide native scrollbar in client appointments list */
+#client-appointments-list {
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE and Edge */
+}
+
+#client-appointments-list::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari, Opera */
+}
+
+/* Map fade-in animation (desktop only) */
+@media (min-width: 769px) {
+
+    #coach-map,
+    #client-map {
+        opacity: 0;
+        transition: opacity 0.8s ease-in-out;
+    }
+
+    #coach-map.map-visible,
+    #client-map.map-visible {
+        opacity: 1;
+    }
+}
+
+/* Appointment Animations */
+@keyframes appointmentBreath {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+@keyframes gradientShift {
+    0% {
+        border-left-color: #10A0D1;
+        box-shadow: 0 0 0 rgba(16, 160, 209, 0);
+    }
+
+    50% {
+        border-left-color: #2196F3;
+        box-shadow: 0 0 20px rgba(33, 150, 243, 0.3);
+    }
+
+    100% {
+        border-left-color: #10A0D1;
+        box-shadow: 0 0 0 rgba(16, 160, 209, 0);
+    }
+}
+
+.appointment-breath-gradient {
+    animation: appointmentBreath 3s ease-in-out infinite, gradientShift 4s ease-in-out infinite;
+}
+
+/* Custom Leaflet marker wrapper - remove default styling */
+.custom-marker-wrapper {
+    background: transparent !important;
+    border: none !important;
+}
+
+/* Custom appointment marker styling - fixed size at all zoom levels */
+.custom-appointment-marker {
+    width: 27px !important;
+    height: 43px !important;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Marker icon and shadow containers */
+.marker-icon {
+    transform-origin: bottom center;
+    transition: transform 0.2s ease;
+}
+
+.marker-shadow {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Subtle icon bounce animation */
+@keyframes iconBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* Shadow pulse animation */
+@keyframes shadowPulse {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: translateX(-50%) scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: translateX(-50%) scale(1.1);
+    }
+}
+
+/* Apply animations when marker is selected */
+.custom-appointment-marker.marker-selected .marker-icon {
+    animation: iconBounce 1s ease-in-out infinite;
+}
+
+.custom-appointment-marker.marker-selected .marker-shadow {
+    animation: shadowPulse 1s ease-in-out infinite;
+}

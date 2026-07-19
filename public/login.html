@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyWorkoutPlan</title>
+    <link rel="stylesheet" href="/css/accesso.css" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <style>
+      .scene { position: relative; width: 480px; height: 480px; display: flex; align-items: center; justify-content: center; }
+      .track { position: absolute; border-radius: 50%; border: 1.5px dashed rgba(255, 255, 255, 0.278); top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+      .track-1 { width: 220px; height: 220px; }
+      .track-2 { width: 360px; height: 360px; }
+      /* TOGGLE PULSE: cambia "none" a "block" per mostrare */
+      .pulse { display: block; position: absolute; top: 50%; left: 50%; width: 80px; height: 80px; border-radius: 50%; transform: translate(-50%, -50%); border: 2px solid rgba(0, 185, 240, 0.55); animation: pulse-out 4s ease-out infinite; pointer-events: none; }
+      .pulse:nth-child(2), .pulse:nth-child(3) { display: none; }
+      @keyframes pulse-out { 0%, 12% { transform: translate(-50%, -50%) scale(1); opacity: 0; } 15% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.8; } 50% { transform: translate(-50%, -50%) scale(2.5); opacity: 0.5; } 90% { transform: translate(-50%, -50%) scale(4.5); opacity: 0; } 100% { transform: translate(-50%, -50%) scale(4.5); opacity: 0; } }
+      @keyframes shakeX { 0%, 100% { transform: translateX(0); } 2%, 8% { transform: translateX(-4px); } 5%, 10% { transform: translateX(4px); } 15%, 100% { transform: translateX(0); } }
+      .ring { position: absolute; top: 50%; left: 50%; border-radius: 50%; transform: translate(-50%, -50%); }
+      .ring-1 { width: 220px; height: 220px; animation: spin 10s linear infinite; }
+      .ring-2 { width: 360px; height: 360px; animation: spin 17s linear infinite reverse; }
+      @keyframes spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+      .sat { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18); background: rgba(255, 255, 255, 0.381); }
+      .ring-1 .sat { animation: counter1 10s linear infinite; }
+      .ring-2 .sat { animation: counter2 17s linear infinite reverse; }
+      .ring-3 .sat { animation: counter3 25s linear infinite; }
+      @keyframes counter1 { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+      @keyframes counter2 { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+      @keyframes counter3 { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+      .ring-1 .sat { width: 44px; height: 44px; }
+      .ring-1 .s1 { top: -22px; left: calc(50% - 22px); }
+      .ring-1 .s2 { bottom: -22px; left: calc(50% - 22px); }
+      .ring-2 .sat { width: 50px; height: 50px; }
+      .ring-2 .s1 { top: -25px; left: calc(50% - 25px); }
+      .ring-2 .s2 { bottom: -25px; left: calc(50% - 25px); }
+      .sat img { width: 85%; height: 85%; object-fit: contain; display: block; }
+      .logo-center { position: relative; z-index: 20; width: 140px; height: 140px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; animation: shakeX 4s ease-in-out infinite; }
+      .logo-center img { width: 80%; height: 80%; object-fit: contain; }
+    </style>
+  </head>
+  <body>
+    <div class="navigation">
+      <div class="left">
+          <a href="/" class="home">Home</a>
+      </div>
+      <a href="/login" class="login">Accedi</a>
+  </div>
+    <main>
+      <div class="box">
+        <div class="inner-box">
+          <div class="forms-wrap">
+            <form action="/login" method="POST" autocomplete="off" class="sign-in-form">
+              <div class="logo">
+                <img src="/assets/logo.png" alt="MyWorkoutPlan" />
+                <h4>MyWorkoutPlan</h4>
+              </div>
+
+              <div class="heading">
+                <h2>Bentornato</h2>
+                <h6>Non sei registrato?</h6>
+                <a href="#" class="toggle">Iscriviti</a>
+              </div>
+
+              <div class="actual-form">
+                <div class="input-wrap">
+                  <input
+                    type="text"
+                    minlength="4"
+                    class="input-field"
+                    name="email"
+                    autocomplete="off"
+                    required
+                  />
+                  <label>Email</label>
+                </div>
+
+                <div class="input-wrap">
+                  <input
+                    type="password"
+                    minlength="4"
+                    class="input-field"
+                    name="password"
+                    autocomplete="off"
+                    required
+                  />
+                  <label>Password</label>
+                </div>
+
+                <input type="submit" value="Accedi" class="sign-btn" />
+                <p class="text error">
+                  
+                </p>
+                <p class="text">
+                  Hai dimenticato la tua password?
+                  <a href="#">Ricevi assistenza</a>
+                </p>
+              </div>
+            </form>
+
+            <form action="/register" method="POST" autocomplete="off" class="sign-up-form">
+              <div class="logo">
+                <img src="../assets/logo.png" alt="MyWorkoutPlan" />
+                <h4>MyWorkoutPlan</h4>
+              </div>
+
+              <div class="heading">
+                <h2>Inizia ora</h2>
+                <h6>Hai già un account?</h6>
+                <a href="#" class="toggle">Accedi</a>
+              </div>
+
+              <div class="actual-form">
+                <div class="input-wrap">
+                  <input
+                    type="text"
+                    minlength="4"
+                    class="input-field"
+                    autocomplete="off"
+                    name="name"
+                    required
+                  />
+                  <label>Nome</label>
+                </div>
+
+                
+                <div class="input-wrap">
+                  <input
+                  type="email"
+                  class="input-field"
+                  autocomplete="off"
+                  name="email"
+                  required
+                  />
+                  <label>Email</label>
+                </div>
+                
+                <div class="input-wrap">
+                  <input
+                  type="password"
+                  minlength="4"
+                  class="input-field"
+                  autocomplete="off"
+                  name="password"
+                  required
+                  />
+                  <label>Password</label>
+                  
+                </div>
+                <div class="input-wrap">
+                  <select id="choices" name="role" class="input-field">
+                    <option value="cliente">Cliente</option>
+                    <option value="coach">Coach</option>
+                  </select>
+                </div>
+                
+                <input type="submit" value="Registrati" class="sign-btn" />
+                <p class="text error">
+                  
+                </p>
+                <p class="text">
+                  Iscrivendoti, accetti i nostri 
+                  <a href="#">Termini di Servizio</a> e la nostra
+                  <a href="#">Informativa sulla Privacy</a>
+                </p>
+              </div>
+            </form>
+          </div>
+
+          <div class="carousel">
+            <div class="images-wrapper">
+              <div class="image img-1" style="display: flex; align-items: center; justify-content: center;">
+                <div class="scene" style="width: 300px; height: 300px;">
+                  <div class="track track-1"></div>
+                  <div class="track track-2"></div>
+                  <div class="track track-3"></div>
+
+                  <div class="pulse"></div>
+                  <div class="pulse"></div>
+                  <div class="pulse"></div>
+
+                  <div class="ring ring-1">
+                    <div class="sat s1"><img src="/assets/logo-icons/appointment.png" alt="Appuntamenti"></div>
+                    <div class="sat s2"><img src="/assets/logo-icons/chat.png" alt="Chat"></div>
+                  </div>
+
+                  <div class="ring ring-2">
+                    <div class="sat s1"><img src="/assets/logo-icons/plank.png" alt="Fitness"></div>
+                    <div class="sat s2"><img src="/assets/logo-icons/stretching.png" alt="Persone"></div>
+                  </div>
+
+                  <div class="logo-center">
+                    <img src="/assets/logo.png" alt="MyWorkoutPlan">
+                  </div>
+                </div>
+              </div>
+              <img src="/assets/carousel3-Photoroom.png" class="image img-2" alt="" />
+              <img src="/assets/carousel3.png" class="image img-3" alt="" />
+            </div>
+
+            <div class="text-slider">
+              <div class="text-wrap">
+                <div class="text-group">
+                  <h2>Un servizio per tutti</h2>
+                  <h2>Ritrova la gioia di allenarti</h2>
+                  <h2>Raggiungi più clienti</h2>
+                </div>
+              </div>
+
+              <div class="bullets">
+                <span  data-value="1"></span>
+                <span data-value="2"></span>
+                <span data-value="3"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Javascript file -->
+
+    <script src="/js/accesso.js"></script>
+  </body>
+</html>

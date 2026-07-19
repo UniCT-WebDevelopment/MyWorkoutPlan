@@ -1,0 +1,628 @@
+/* RESET */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800&display=swap");
+
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    /* Safari and Chrome */
+    -moz-user-select: none;
+    /* Firefox */
+    -ms-user-select: none;
+    /* Internet Explorer/Edge */
+}
+
+body,
+input {
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    overflow-wrap: break-word;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-wrap: balance;
+}
+
+/* Navigation */
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    width: 90vw;
+    top: 5vh;
+    left: 5vw;
+    z-index: 2;
+}
+
+.navigation a {
+    text-decoration: none;
+    font-size: 26px;
+    color: white;
+    border-bottom: 5px solid #10a1d100;
+    transition: .3s;
+}
+
+.navigation a:hover {
+    border-bottom: 5px solid #10A0D1;
+}
+
+.navigation .home {
+    border-bottom: 5px solid #10A0D1;
+}
+
+/* .navigation .login{
+    width: 40px;
+    height: 40px;
+    background-image: url(../assets/user.png);
+    background-color: #10A0D1;
+    background-size: contain;
+    background-repeat: no-repeat;
+    border-radius: 50%;
+} */
+
+
+.left a {
+    margin-right: 5vw;
+}
+
+
+
+/* SEZIONE HERO */
+.section-hero {
+    background-image: linear-gradient(to right,
+            rgba(51, 51, 51, 0.8),
+            rgba(51, 51, 51, 0.8)),
+        url(/assets/samuel-girven-fqMu99l8sqo-unsplash.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.img-hero {
+    display: inline-block;
+    border-radius: 50%;
+    width: 20vw;
+    background-color: #10a1d1cb;
+    animation: logo-animation-hero 2s 0.5s;
+    animation-fill-mode: both;
+}
+
+.h1-hero {
+    color: white;
+    font-size: 55px;
+    padding-top: 10px;
+    animation: title-animation-hero 2s 1s forwards;
+    transform: translateX(-100vw);
+}
+
+.h4-hero {
+    color: #10A0D1;
+    animation: slogan-animation-hero 2s 1s forwards;
+    transform: translateX(100vw);
+}
+
+.arrow-down-hero {
+    position: absolute;
+    bottom: 2px;
+    opacity: 0;
+    animation: arrow-animation-hero 0.7s 3s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    width: 60px;
+}
+
+/* STYLES FORS ALL BOX ELEMENTS (ANIMATION ON SCROLL STYLES)*/
+.box {
+    transition: 0.5s;
+}
+
+.box:nth-of-type(odd) {
+    transform: translateX(100%);
+}
+
+.box:nth-of-type(even) {
+    transform: translateX(-100%);
+}
+
+.box.show {
+    transform: translateX(0);
+}
+
+/* BOX 1 */
+
+.box1 {
+    margin-top: 5vh;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    grid-template-rows: 50vh;
+    grid-template-areas: "left right";
+}
+
+.box1-left-side {
+    grid-area: left;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box1-right-side {
+    grid-area: right;
+    background-color: #222;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.box1-separator {
+    margin-top: 0.5vh;
+    width: 60%;
+    height: 8px;
+    background-color: #10A0D1;
+}
+
+.box1-h3 {
+    margin-top: 1vh;
+}
+
+.box1-h3 {
+    display: inline-block;
+}
+
+.box1-video {
+    height: 50vh;
+    width: 100%;
+}
+
+/* BOX 2 */
+
+.box2 {
+    margin-top: 5vh;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    grid-template-rows: 45vh;
+    grid-template-areas: "left right";
+}
+
+.box2-left-side {
+    grid-area: left;
+    background-color: #222;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.box2-heading {
+
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: end;
+}
+
+.box2-separator {
+    margin: 0.5vh;
+    width: 100%;
+    height: 8px;
+    background-color: #10A0D1;
+}
+
+.box2-text {
+    margin-top: 1vh;
+    text-align: center;
+    padding: 0 2.5vw;
+}
+
+.box2-right-side {
+    grid-area: right;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.box2-img {
+    width: 100%;
+    height: 100%;
+    background-image: url(../assets/secondBox3.jpg);
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* BOX 3 */
+
+.box3 {
+    margin-top: 5vh;
+    text-align: center;
+
+    background-image: linear-gradient(to bottom,
+            rgba(150, 150, 150, 0.6),
+            rgba(150, 150, 150, 0.6));
+
+    background-position: top;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: white;
+    display: grid;
+    grid-template-columns: 5vw 1fr 1fr 5vw;
+    grid-template-rows: 11vh 64vh 10vh;
+
+    grid-template-areas:
+        "title title title title"
+        ". card1 card2 ."
+        ". . . .";
+}
+
+.box3-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    grid-area: title;
+    background-color: rgba(51, 51, 51, 0.825);
+}
+
+.box3-h1 {
+    border-bottom: 8px solid #10A0D1;
+}
+
+.box3-card1-container,
+.box3-card2-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+
+}
+
+.box3-card1-container {
+    grid-area: card1;
+}
+
+.box3-card2-container {
+    grid-area: card2;
+}
+
+.card1,
+.card2 {
+    width: 50%;
+    height: 87%;
+    position: relative;
+}
+
+
+.front {
+    outline: 8px solid white;
+    border-radius: 25px;
+    background-color: #222;
+    height: 100%;
+    position: relative;
+
+    box-shadow: 5px 5px 30px black;
+}
+
+button {
+    padding: 15px;
+    color: white;
+    background-color: #10A0D1;
+    border-radius: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: .5s;
+    cursor: pointer;
+    border: none;
+}
+
+button:hover {
+    box-shadow: 0px 0px 10px #0d94c1;
+    transform: translateY(-5px);
+}
+
+.front-text {
+    position: absolute;
+    top: 52px;
+    left: 0;
+    width: 100%;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: space-between;
+    opacity: 0;
+    transition: 0.7s;
+    transition-delay: 2s;
+}
+
+.front-text p {
+    font-size: large;
+    padding: 0 1vw;
+}
+
+.front-text-show {
+    animation-name: textAnimation;
+    animation-duration: 0.7s;
+    animation-delay: 2s;
+    animation-fill-mode: both;
+}
+
+@keyframes textAnimation {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+.front .icon-container {
+    display: flex;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+}
+
+.icon-container-show {
+    animation-name: iconAnimation;
+    animation-duration: 1s;
+    animation-delay: 1s;
+    animation-fill-mode: both;
+}
+
+@keyframes iconAnimation {
+    from {
+        top: 50%;
+    }
+
+    to {
+        top: 0;
+    }
+}
+
+
+.icon-container-show {
+    top: -100px;
+}
+
+.front-text h2 {
+    border-bottom: 5px solid #10a0d1;
+}
+
+.coach-image,
+.user-image {
+    width: 87px;
+    height: 87px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-radius: 50%;
+    transform: translateY(-1px);
+}
+
+.coach-image {
+    background-image: url(../assets/coach-icon.png);
+}
+
+.user-image {
+    background-image: url(../assets/boy.png);
+}
+
+.border {
+    height: 98px;
+    width: 98px;
+    position: relative;
+    border-radius: 50%;
+    background-color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* BOX 4 */
+
+.box4 {
+    margin-top: 5vh;
+    height: 10vh;
+    background-color: #222;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.box4-name {
+    font-size: larger;
+}
+
+.box4-subject {
+    font-size: small;
+}
+
+
+/* ANIMAZIONI */
+
+@keyframes logo-animation-hero {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes title-animation-hero {
+    from {
+        transform: translateX(-70vw);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slogan-animation-hero {
+    from {
+        transform: translateX(70vw);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes arrow-animation-hero {
+    from {
+        bottom: 0px;
+        opacity: 1;
+    }
+
+    to {
+        bottom: 10px;
+        opacity: 1;
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+    .box3-h1 {
+        font-size: 25px;
+    }
+
+    .card1,
+    .card2 {
+        width: 70%;
+        height: 87%;
+        position: relative;
+    }
+}
+
+@media only screen and (max-width: 650px) {
+
+    .card1,
+    .card2 {
+        width: 85%;
+        height: 87%;
+        position: relative;
+    }
+}
+
+@media only screen and (max-width: 500px) {
+
+    .box3-h1 {
+        font-size: 20px;
+    }
+
+    .navigation a {
+        font-size: 22px;
+    }
+
+    .img-hero {
+        width: 45vw;
+    }
+
+    .h1-hero {
+        font-size: 35px;
+    }
+
+    .h4-hero {
+        font-size: small;
+    }
+
+    .box1,
+    .box2 {
+        grid-template-columns: 1fr;
+        grid-template-rows: 50vh 50vh;
+        grid-template-areas: "left" "right";
+        transform: translateX(0px);
+    }
+
+
+    .box1-video {
+        width: 100%;
+        height: 50vh;
+    }
+
+    .box1-separator,
+    .box2-separator {
+        width: 70%;
+    }
+
+    .box1-left-side {
+        grid-area: right;
+    }
+
+    .box1-right-side {
+        grid-area: left;
+    }
+
+    .box3 {
+        background-image: none;
+        background-color: rgba(51, 51, 51, 0.8);
+
+        grid-template-columns: 5vw 1fr 1fr 5vw;
+        grid-template-rows: 11vh 64vh 64vh 10vh;
+
+        grid-template-areas:
+            "title title title title"
+            ". card1 card1 ."
+            ". card2 card2 ."
+            ". . . .";
+    }
+
+    .box3-title {
+        font-size: 10px;
+    }
+
+    .card1,
+    .card2 {
+        width: 80%;
+        height: 87%;
+        position: relative;
+    }
+}

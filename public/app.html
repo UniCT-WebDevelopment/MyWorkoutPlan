@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MyWorkoutPlan</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" />
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/pages.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <img src="/assets/logo.png" alt="MyWorkoutPlan" class="app-icon">
+                <h2>MyWorkoutPlan</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" data-tab="dashboard" class="active">Dashboard</a></li>
+                <li><a href="#" data-tab="workouts">Allenamenti</a></li>
+                <li><a href="#" data-tab="social">Social</a></li>
+                <li><a href="#" data-tab="map">Trova Palestra</a></li>
+                <li><a href="#" data-tab="coach">Trova Coach</a></li>
+                <li><a href="#" data-tab="chat">Chat</a></li>
+                <li><a href="#" data-tab="profile">Profilo</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="btn btn-outline" onclick="logout()" style="width: 100%;">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="topbar">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button class="mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="Menu">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <h3 id="page-title">Dashboard</h3>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div id="notification-icon" class="notification-icon" onclick="NotificationSystem.toggleModal()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span id="notification-badge" class="notification-badge" style="display: none;">0</span>
+                    </div>
+                    <span class="user-name" id="user-name"></span>
+                    <img src="" alt="" class="avatar" id="user-avatar" style="cursor: pointer;"
+                        onclick="document.querySelector('a[data-tab=profile]').click()">
+                </div>
+            </div>
+            <div class="content-area" id="content-area">
+                <!-- Dynamic content loaded here -->
+                <div class="spinner" style="margin: 2rem auto;"></div>
+            </div>
+        </main>
+
+        <!-- Mobile Overlay -->
+        <div class="mobile-overlay" onclick="toggleMobileSidebar()"></div>
+    </div>
+
+    <!-- External Scripts -->
+    <script src="/js/lib/apexcharts.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+
+    <!-- App Scripts -->
+    <script src="/js/api.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/js/notifications.js"></script>
+    <script src="/js/components/dashboard.js"></script>
+    <script src="/js/components/workouts.js"></script>
+    <script src="/js/components/social.js"></script>
+    <script src="/js/components/map.js"></script>
+    <script src="/js/components/coach.js"></script>
+    <script src="/js/components/chat.js"></script>
+    <script src="/js/components/profile.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+
+</html>
